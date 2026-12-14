@@ -16,7 +16,7 @@ class ChatMessage(BaseModel):
 class QuestionRequest(BaseModel):
     question:str=Field(...,description="Enter the question you want to ask the Ai model",min_length=10,max_length=5000)
     difficulty:Literal["easy","medium","hard"]
-    mode:Literal["explain","sumarize","quiz"]="explain"
+    mode:Literal["explain","summarize","quiz"]="explain"
     history:list[ChatMessage]=Field(default_factory=list)
 
 app=FastAPI()
